@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download Tu Tu Tu Du</title>
+<meta name="claude:search" content="Download page for Tu Tu Tu Du, a small sound button program for 64-bit Windows. Visitors get the .msi installer, see its file size, and can copy a SHA-256 checksum to verify the download. Similar to a software download or release page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#14202b; --muted:#56646f; --line:#cfd7de; --accent:#2446d6; --accent-ink:#ffffff; --soft:#e3e9fb;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f161d; --surface:#17212b; --ink:#e8eef3; --muted:#9aa9b5; --line:#2b3947; --accent:#7b93ff; --accent-ink:#0f161d; --soft:#1e2a4a; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#0f161d; --surface:#17212b; --ink:#e8eef3; --muted:#9aa9b5; --line:#2b3947; --accent:#7b93ff; --accent-ink:#0f161d; --soft:#1e2a4a; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:clamp(32px,8vw,88px) 20px 64px}
+h1{font-size:clamp(44px,9vw,88px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 20px}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:34em;margin:0 0 36px}
+.primary{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:700 18px/1 inherit;padding:18px 28px;border-radius:6px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.meta{color:var(--muted);font-size:15px}
+h2{font-size:22px;letter-spacing:-.01em;margin:56px 0 16px}
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);background:var(--surface);border-radius:6px;overflow:hidden}
+.plat{padding:22px;border-right:1px solid var(--line)}
+.plat:last-child{border-right:0}
+.plat.match{background:var(--soft)}
+.plat h3{margin:0 0 2px;font-size:19px}
+.plat p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.plat a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sum{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.sum code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:14px ui-monospace,Menlo,Consolas,monospace}
+.sum button{font:700 14px/1 inherit;padding:9px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+ul{margin:0;padding-left:1.2em}
+li{margin:4px 0}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:640px){.plat{border-right:0;border-bottom:1px solid var(--line)}.plat:last-child{border-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name"></h1>
+  <p class="lead" id="tagline"></p>
+  <div class="primary">
+    <a class="btn" id="main-dl" href="#">Download</a>
+    <span class="meta" id="main-meta"></span>
+  </div>
+  <p class="meta" id="other-note" hidden></p>
+
+  <h2>Verify your download</h2>
+  <p class="meta" style="margin-top:-6px">Compare this SHA-256 checksum with the file you downloaded.</p>
+  <div class="sum"><code id="sum"></code><button id="copy" type="button">Copy</button></div>
+
+  <section><h2>Good to know</h2><ul id="notes"></ul></section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>
+/* ===== Page details: set the download link (url) once your file is hosted ===== */
+const APP = {
+  name: "Tu Tu Tu Du",
+  tagline: "A sound button for your Windows PC.",
+  checksum: "5f56c116890bb1ea400da90d8a83687c4c0f06608e64cbe05032d5778b06461c",
+  downloads: {
+    windows: { label: "Windows", detail: "64-bit Windows", file: "TuTuTuDu.msi", size: "1.1 MB", url: "https://github.com/Paluten7/tututu/raw/main/TuTuTuDu.msi" }
+  },
+  notes: ["Installs with a standard Windows installer (.msi) and needs 64-bit Windows.", "Windows may show an “unrecognized app” warning for newer programs. The checksum above lets you confirm your file is the original."],
+  footer: "Tu Tu Tu Du · Windows 64-bit installer"
+};
+/* ================================================================================== */
+
+const $ = id => document.getElementById(id);
+document.title = "Download " + APP.name;
+$("name").textContent = APP.name;
+$("tagline").textContent = APP.tagline;
+$("sum").textContent = APP.checksum;
+$("foot").textContent = APP.footer;
+for (const n of APP.notes) { const li = document.createElement("li"); li.textContent = n; $("notes").appendChild(li); }
+
+const ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
+const os = /Win/i.test(ua) ? "windows" : /Mac|iPhone|iPad/i.test(ua) ? "mac" : /Linux|X11|CrOS/i.test(ua) ? "linux" : null;
+
+const pick = APP.downloads.windows;
+const btn = $("main-dl");
+btn.textContent = "Download for " + pick.label;
+$("main-meta").textContent = pick.file + " · " + pick.size + " · " + pick.detail;
+if (pick.url === "#") {
+  btn.textContent = "Download link not set yet";
+  btn.setAttribute("aria-disabled", "true");
+  btn.style.opacity = ".55";
+  btn.style.pointerEvents = "none";
+} else {
+  btn.href = pick.url;
+  btn.target = "_blank";
+  btn.rel = "noopener noreferrer";
+}
+if (os && os !== "windows") {
+  $("other-note").textContent = APP.name + " is for Windows only, so this installer won’t run on your current system.";
+  $("other-note").hidden = false;
+}
+
+$("copy").addEventListener("click", async () => {
+  const b = $("copy");
+  try { await navigator.clipboard.writeText(APP.checksum); b.textContent = "Copied"; }
+  catch (e) { b.textContent = "Select and copy manually"; }
+  setTimeout(() => b.textContent = "Copy", 1800);
+});
+</script>
+</body>
+</html>
